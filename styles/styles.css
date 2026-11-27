@@ -24,7 +24,6 @@ body {
 }
 
 
-/* LOADER */
 .loader {
     position: fixed;
     top: 0;
@@ -39,12 +38,10 @@ body {
     z-index: 9999;
 }
 
-/* Imagen sobre la barra */
 .loader-img img {
     width: 100px;
 }
 
-/* Barra de fondo */
 .progress-bar {
     width: 10%;
     height: 2px;
@@ -53,10 +50,8 @@ body {
     overflow: hidden;
 }
 
-/* Barra que se llena */
 .progress-fill {
     width: 100%;
-    /* Asegura que ocupe todo el ancho de la barra */
     height: 100%;
     --c: no-repeat linear-gradient(#CB0404 0 0);
     background: var(--c), var(--c), #c5c5c5;
@@ -319,7 +314,6 @@ body {
 
 .progress-fill-game {
     width: 100%;
-    /* Asegura que ocupe todo el ancho de la barra */
     height: 100%;
     --c: no-repeat linear-gradient(rgb(153, 3, 3) 0 0);
     background: var(--c), var(--c), #c5c5c5;

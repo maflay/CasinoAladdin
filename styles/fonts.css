@@ -24,12 +24,12 @@
   font-style: normal;
 }
 
-
 @font-face {
   font-family: 'HeadLineBrush';
   src: url('/fonts/Headline-Brush-Demo.ttf') format('truetype');
   font-weight: 600;
 }
+
 @font-face {
   font-family: 'lovelace';
   src: url('/fonts/Zetafonts-Lovelace-Text-Regular.otf') format('truetype');
@@ -46,7 +46,6 @@
   src: url('/fonts/digital-7.ttf') format('truetype');
   font-weight: 600;
 }
-
 
 @font-face {
   font-family: 'poppins_black';

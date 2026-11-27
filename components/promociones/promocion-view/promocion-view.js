@@ -17,6 +17,9 @@
   const promociones_noviembre = document.getElementById(
     "promociones_noviembre",
   );
+  const promociones_diciembre = document.getElementById(
+    "promociones_diciembre",
+  );
 
   if (solofechaCompleta == "enero") {
     promociones_enero.style.display = "flex";
@@ -60,6 +63,10 @@
 
   if (solofechaCompleta == "noviembre") {
     promociones_noviembre.style.display = "flex";
+  }
+
+  if (solofechaCompleta == "diciembre") {
+    promociones_diciembre.style.display = "flex";
   }
 })();
 

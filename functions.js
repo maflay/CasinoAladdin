@@ -122,7 +122,7 @@ const PageLoader = {
           });
         }
 
-        capturarCorreoDesdeURL();
+        // capturarCorreoDesdeURL();
       })
       .catch((error) => {
         mainContent.innerHTML = "<p>Error al cargar la página.</p>";
