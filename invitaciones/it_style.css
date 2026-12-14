@@ -1,3 +1,9 @@
+.Navbar,
+.footer,
+.tpl-snow>div {
+    display: none !important;
+}
+
 .loader-overlay {
     position: fixed;
     top: 0;
@@ -31,18 +37,33 @@
 }
 
 ._content_view_invi_ {
+    position: relative;
     padding: 40px;
     width: 100%;
     font-family: 'lovelace', sans-serif !important;
 }
 
-._content_view_invi_>img {
+.content_img_logos {
     width: 100%;
+    position: relative;
     height: 200px;
-    object-fit: cover;
+    overflow: hidden;
 }
 
-._content_view_invi_>h1{
+.banner_img {
+    width: 100%;
+    object-fit: cover;
+    filter: brightness(0.5);
+}
+
+.logo_grand_aladdin {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+._content_view_invi_>h1 {
     font-size: 22px;
     font-weight: 400;
     font-family: 'lovelace', sans-serif !important;
