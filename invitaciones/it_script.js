@@ -1,5 +1,8 @@
 window.addEventListener("load", () => {
   document.getElementById("loader").style.display = "none";
+  document.getElementById("loading")
+    ? (document.getElementById("loading").style.display = "none")
+    : "";
 });
 
 document.getElementById("btn_send_invi").addEventListener("click", () => {
