@@ -13,6 +13,8 @@ if (!url_seccion.includes("http://127.0.0")) {
 }
 
 let loader = document.getElementById("loading");
+let logo_general_brand = document.getElementById("logo_general_brand");
+logo_general_brand.src = "/resources/Grand-aladdin-Prestige-Logo-otro.png";
 
 function handleSendInvi() {
   let nombre = document.getElementById("nombre");
