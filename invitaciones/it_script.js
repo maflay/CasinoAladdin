@@ -1,16 +1,17 @@
 document.getElementById("btn_send_invi").addEventListener("click", () => {
   handleSendInvi();
 });
-
-let url_seccion = window.location.origin;
-if (!url_seccion.includes("http://127.0.0")) {
-  document.addEventListener("DOMContentLoaded", () => {
-    if (location.pathname.endsWith(".html")) {
-      const cleanPath = location.pathname.replace(/\.html$/, "");
-      history.replaceState(null, "", cleanPath);
-    }
-  });
-}
+// (() => {
+//   let url_seccion = window.location.origin;
+//   if (!url_seccion.includes("http://127.0.0")) {
+//     document.addEventListener("DOMContentLoaded", () => {
+//       if (location.pathname.endsWith(".html")) {
+//         const cleanPath = location.pathname.replace(/\.html$/, "");
+//         history.replaceState(null, "", cleanPath);
+//       }
+//     });
+//   }
+// })();
 
 let loader = document.getElementById("loading");
 let logo_general_brand = document.getElementById("logo_general_brand");
@@ -107,6 +108,7 @@ function handleSendInvi() {
               Swal.fire({
                 icon: "success",
                 title: "Reserva Enviada",
+                html: `Tu Número de reserva es ${indicativo_incre.textContent}-${Number(AUTOINCRE) + 300}`,
               });
             })
             .catch((erro) => {
