@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Aladdin Invitación</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/styles/styles.css">
+    <link rel="stylesheet" href="/styles/fonts.css">
+    <link rel="stylesheet" href="/invitaciones/it_style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous">
+</head>
+
+<body>
+    <div id="loader" class="loader-overlay">
+        <div class="spinner"></div>
+    </div>
+    <section class="container _content_view_invi_">
+        <img src="/invitaciones/assets/cabecera_invi.png" alt="Aladdin">
+        <br />
+        <h1 style="text-align: center; padding: 60px 0 0 0;">Reserva</h1>
+        <div class="_content_form_invi_">
+            <div class="input-group">
+                <input id="nombre" type="text" required />
+                <label>Nombre y apellido : <strong style="color: red;">*</strong></label>
+            </div>
+            <div class="input-group">
+                <input id="telefono" type="number" required />
+                <label>Teléfono : <strong style="color: red;">*</strong></label>
+            </div>
+            <p id="indicativo_incre" style="display: none;">RS</p>
+            <p id="indicativo_incre_name" style="display: none;">Roberto Silva</p>
+            <div class="checkbox-wrapper">
+                <input type="checkbox" id="condiciones" value="acepto" />
+                <label for="condiciones">Acepto los
+                    <a href="https://vivealaddin.com/#politicadatos" target="_blank">Términos y Condiciones</a>
+                    y la
+                    <a href="https://vivealaddin.com/#politicadatos" target="_blank">Política de Privacidad</a>
+                    .</label>
+            </div>
+            <div>
+                <button class="btn btn-danger" id="btn_send_invi">Enviar</button>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/invitaciones/it_script.js"></script>
+</body>
+
+</html>
