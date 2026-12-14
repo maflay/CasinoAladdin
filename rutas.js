@@ -434,4 +434,34 @@ const rutasLimpias = {
     css: "/components/promociones/promocion/promocion.css",
     js: "/components/promociones/promocion/promocion.js",
   },
+  RTREWAAPJRT: {
+    html: "/invitaciones/AA.html",
+    css: "/invitaciones/it_style.css",
+    js: "/invitaciones/it_script.js"
+  },
+   RTREWCOPJRT: {
+    html: "/invitaciones/CO.html",
+    css: "/invitaciones/it_style.css",
+    js: "/invitaciones/it_script.js"
+  },
+   RTREWHJPJRT: {
+    html: "/invitaciones/HJ.html",
+    css: "/invitaciones/it_style.css",
+    js: "/invitaciones/it_script.js"
+  },
+   RTREWJVPJRT: {
+    html: "/invitaciones/JV.html",
+    css: "/invitaciones/it_style.css",
+    js: "/invitaciones/it_script.js"
+  },
+   RTREWLHPJRT: {
+    html: "/invitaciones/LH.html",
+    css: "/invitaciones/it_style.css",
+    js: "/invitaciones/it_script.js"
+  },
+   RTREWRSPJRT: {
+    html: "/invitaciones/RS.html",
+    css: "/invitaciones/it_style.css",
+    js: "/invitaciones/it_script.js"
+  }
 };

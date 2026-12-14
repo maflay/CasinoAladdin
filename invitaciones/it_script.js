@@ -1,9 +1,4 @@
-window.addEventListener("load", () => {
-  document.getElementById("loader").style.display = "none";
-  document.getElementById("loading")
-    ? (document.getElementById("loading").style.display = "none")
-    : "";
-});
+
 
 document.getElementById("btn_send_invi").addEventListener("click", () => {
   handleSendInvi();
@@ -18,7 +13,8 @@ if (!url_seccion.includes("http://127.0.0")) {
     }
   });
 }
-let loader = document.getElementById("loader");
+
+let loader = document.getElementById("loading");
 
 function handleSendInvi() {
   let nombre = document.getElementById("nombre");
