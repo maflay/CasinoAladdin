@@ -1,5 +1,3 @@
-
-
 document.getElementById("btn_send_invi").addEventListener("click", () => {
   handleSendInvi();
 });
@@ -50,55 +48,73 @@ function handleSendInvi() {
   let url =
     "https://script.google.com/macros/s/AKfycbzspw3ONFdt_hZBv3Mw_vBYGzpcGY0-KTuJIU_dWdB9BSu_EcYHHs0jPG4thm5DXe3GYg/exec?hoja=invitaciones";
 
-  loader.style.display = "flex";
-  fetch(`${url}&indicativo=${indicativo_incre.textContent}`)
-    .then((res) => res.json())
-    .then((data) => {
-      let AUTOINCRE = data.length;
-      if (AUTOINCRE == 100) {
-        loader.style.display = "none";
-        Swal.fire({
-          icon: "info",
-          title: "Limite alcanzado",
-          html: "No puede hacer más reservas con esta invitación",
-        });
-        return;
-      }
+  Swal.fire({
+    title: "Estas Seguro de realizar esta reserva?",
+    text: "Revisa tu información antes del envió!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#9e7a2dff",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Si, estoy de acuerdo!",
+    heightAuto: false,
+    allowOutsideClick: false,
+    customClass: {
+      popup: "mi-popup",
+      title: "mi-titulo",
+    },
+  }).then((result) => {
+    if (result.isConfirmed) {
+      loader.style.display = "flex";
+      fetch(`${url}&indicativo=${indicativo_incre.textContent}`)
+        .then((res) => res.json())
+        .then((data) => {
+          let AUTOINCRE = data.length;
+          if (AUTOINCRE == 100) {
+            loader.style.display = "none";
+            Swal.fire({
+              icon: "info",
+              title: "Limite alcanzado",
+              html: "No puede hacer más reservas con esta invitación",
+            });
+            return;
+          }
 
-      let data_body = {
-        tipo: "invitaciones",
-        Hora: hora,
-        Fecha: fecha,
-        Nombre_invi: nombre.value,
-        Celular_invi: telefono.value,
-        Acepto_t_y_c: condiciones.checked,
-        De_parte_de: indicativo_incre_name.textContent,
-        Codigo_reserva: `${indicativo_incre.textContent}-${Number(AUTOINCRE) + 300}`,
-        Indicativo: indicativo_incre.textContent,
-      };
+          let data_body = {
+            tipo: "invitaciones",
+            Hora: hora,
+            Fecha: fecha,
+            Nombre_invi: nombre.value,
+            Celular_invi: telefono.value,
+            Acepto_t_y_c: condiciones.checked,
+            De_parte_de: indicativo_incre_name.textContent,
+            Codigo_reserva: `${indicativo_incre.textContent}-${Number(AUTOINCRE) + 300}`,
+            Indicativo: indicativo_incre.textContent,
+          };
 
-      fetch(url, {
-        method: "POST",
-        mode: "no-cors",
-        body: JSON.stringify(data_body),
-      })
-        .then((res) => res.text)
-        .then(() => {
-          loader.style.display = "none";
-          nombre.value = "";
-          telefono.value = "";
-          condiciones.checked = false;
-          Swal.fire({
-            icon: "success",
-            title: "Reserva Enviada",
-          });
-        })
-        .catch((erro) => {
-          loader.style.display = "none";
-          Swal.fire({
-            icon: "error",
-            title: "Error en el Envio de la Reserva",
-          });
+          fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            body: JSON.stringify(data_body),
+          })
+            .then((res) => res.text)
+            .then(() => {
+              loader.style.display = "none";
+              nombre.value = "";
+              telefono.value = "";
+              condiciones.checked = false;
+              Swal.fire({
+                icon: "success",
+                title: "Reserva Enviada",
+              });
+            })
+            .catch((erro) => {
+              loader.style.display = "none";
+              Swal.fire({
+                icon: "error",
+                title: "Error en el Envio de la Reserva",
+              });
+            });
         });
-    });
+    }
+  });
 }
