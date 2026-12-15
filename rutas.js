@@ -437,31 +437,36 @@ const rutasLimpias = {
   RTREWAAPJRT: {
     html: "/invitaciones/AA.html",
     css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js"
+    js: "/invitaciones/it_script.js",
   },
-   RTREWCOPJRT: {
+  RTREWCOPJRT: {
     html: "/invitaciones/CO.html",
     css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js"
+    js: "/invitaciones/it_script.js",
   },
-   RTREWHJPJRT: {
+  RTREWHJPJRT: {
     html: "/invitaciones/HJ.html",
     css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js"
+    js: "/invitaciones/it_script.js",
   },
-   RTREWJVPJRT: {
+  RTREWJVPJRT: {
     html: "/invitaciones/JV.html",
     css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js"
+    js: "/invitaciones/it_script.js",
   },
-   RTREWLHPJRT: {
+  RTREWLHPJRT: {
     html: "/invitaciones/LH.html",
     css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js"
+    js: "/invitaciones/it_script.js",
   },
-   RTREWRSPJRT: {
+  RTREWRSPJRT: {
     html: "/invitaciones/RS.html",
     css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js"
-  }
+    js: "/invitaciones/it_script.js",
+  },
+  RTREWCGPJRT: {
+    html: "/invitaciones/CG.html",
+    css: "/invitaciones/it_style.css",
+    js: "/invitaciones/it_script.js",
+  },
 };
