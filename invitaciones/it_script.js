@@ -76,7 +76,7 @@ function handleSendInvi() {
             loader.style.display = "none";
             Swal.fire({
               icon: "info",
-              title: "Limite alcanzado",
+              title: "Límite alcanzado",
               html: "No puede hacer más reservas con esta invitación",
             });
             return;
@@ -109,6 +109,10 @@ function handleSendInvi() {
                 icon: "success",
                 title: "Reserva Enviada",
                 html: `Tu Número de reserva es ${indicativo_incre.textContent}-${Number(AUTOINCRE) + 300}`,
+                customClass: {
+                  popup: "mi-popup",
+                  title: "mi-titulo",
+                },
               });
             })
             .catch((erro) => {
@@ -116,6 +120,10 @@ function handleSendInvi() {
               Swal.fire({
                 icon: "error",
                 title: "Error en el Envio de la Reserva",
+                customClass: {
+                  popup: "mi-popup",
+                  title: "mi-titulo",
+                },
               });
             });
         });
