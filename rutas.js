@@ -479,4 +479,9 @@ const rutasLimpias = {
     css: "/invitaciones/it_style.css",
     js: "/invitaciones/it_script.js",
   },
+    RTREWJRPJRT: {
+    html: "/invitaciones/JR.html",
+    css: "/invitaciones/it_style.css",
+    js: "/invitaciones/it_script.js",
+  },
 };
