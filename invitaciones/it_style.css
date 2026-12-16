@@ -1,6 +1,7 @@
 .Navbar,
 .footer,
-.tpl-snow>div {
+.tpl-snow>div,
+.soy_mayor_de_edad {
     display: none !important;
 }
 
