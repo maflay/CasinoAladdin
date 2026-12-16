@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Aladdin Invitación</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+    <section class="container _content_view_invi_">
+        <div class="content_img_logos">
+            <img class="banner_img" src="/invitaciones/assets/cabecera_invi.png" alt="Aladdin">
+            <img class="logo_grand_aladdin" src="/resources/Grand-aladdin-Prestige-Logo-otro.png" alt="Aladdin">
+        </div>
+        <br />
+        <h1 style="text-align: center; padding: 60px 0 0 0;">Reserva</h1>
+        <div class="_content_form_invi_">
+            <div class="input-group-iv">
+                <input id="nombre" type="text" required />
+                <label>Nombre y apellido : <strong style="color: red;">*</strong></label>
+            </div>
+            <div class="input-group-iv">
+                <input id="telefono" type="number" required />
+                <label>Teléfono : <strong style="color: red;">*</strong></label>
+            </div>
+            <p id="indicativo_incre" style="display: none;">GNR</p>
+            <p id="indicativo_incre_name" style="display: none;">GENERAL</p>
+            <div class="checkbox-wrapper">
+                <input type="checkbox" id="condiciones" value="acepto" />
+                <label for="condiciones">Acepto los
+                    <a href="https://vivealaddin.com/#politicadatos" target="_blank">Términos y Condiciones</a>
+                    y la
+                    <a href="https://vivealaddin.com/#politicadatos" target="_blank">Política de Privacidad</a>
+                    .</label>
+            </div>
+            <div>
+                <button class="btn-design1" id="btn_send_invi">Enviar</button>
+            </div>
+            <span id="btn_send_pvm" class="cm-inner">
+                <span class="cm-menu-star">✦</span>
+                <span class="cm-menu-text">
+                    <a target="_blank" href="https://grandaladdin.com/">
+                       Visita nuestro sitio →
+                    </a>
+                </span>
+                <span class="cm-menu-star">✦</span>
+            </span>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+</html>
