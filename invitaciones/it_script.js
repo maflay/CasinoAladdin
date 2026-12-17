@@ -49,7 +49,7 @@ function handleSendInvi() {
   const [fecha, hora] = fechaCompleta.split(", ");
 
   let url =
-    "https://script.google.com/macros/s/AKfycbzspw3ONFdt_hZBv3Mw_vBYGzpcGY0-KTuJIU_dWdB9BSu_EcYHHs0jPG4thm5DXe3GYg/exec?hoja=invitaciones";
+    "https://script.google.com/macros/s/AKfycbzfsHxUw0MWY_858VLAxXB-q801n_2h_dhfAy87l2ty4HD0Z9DwFpabrExLlhgBda2C/exec?hoja=invitaciones";
 
   Swal.fire({
     title: "Estas Seguro de realizar esta reserva?",
