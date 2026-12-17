@@ -92,6 +92,7 @@ function handleSendInvi() {
             De_parte_de: indicativo_incre_name.textContent,
             Codigo_reserva: `${indicativo_incre.textContent}-${Number(AUTOINCRE) + 300}`,
             Indicativo: indicativo_incre.textContent,
+            Id_unico: Date.now()
           };
 
           fetch(url, {
