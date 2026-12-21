@@ -42,6 +42,36 @@ function compressImage(
   });
 }
 
+function calcularEdad(fechaNacStr, fechaActualStr) {
+  if (!fechaNacStr) return "";
+
+  let nacDate;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(fechaNacStr)) {
+    const [y, m, d] = fechaNacStr.split("-").map(Number);
+    nacDate = new Date(y, m - 1, d);
+  } else if (/^\d{2}\/\d{2}\/\d{4}$/.test(fechaNacStr)) {
+    const [d, m, y] = fechaNacStr.split("/").map(Number);
+    nacDate = new Date(y, m - 1, d);
+  } else {
+    return NaN;
+  }
+
+  let refDate = new Date();
+  if (fechaActualStr && /^\d{2}\/\d{2}\/\d{4}$/.test(fechaActualStr)) {
+    const [d, m, y] = fechaActualStr.split("/").map(Number);
+    refDate = new Date(y, m - 1, d);
+  }
+
+  let edad = refDate.getFullYear() - nacDate.getFullYear();
+  const mesDiff = refDate.getMonth() - nacDate.getMonth();
+
+  if (mesDiff < 0 || (mesDiff === 0 && refDate.getDate() < nacDate.getDate())) {
+    edad--;
+  }
+
+  return edad;
+}
+
 async function loadInfo() {
   let nombre_reclu = document.getElementById("nombre_reclu");
   let apellido_reclu = document.getElementById("apellido_reclu");
@@ -87,11 +117,14 @@ async function loadInfo() {
   const [fecha, hora] = fechaCompleta.split(", ");
 
   let url =
-    "https://script.google.com/macros/s/AKfycbzEyAe7IyaE7Eii7P3Xjn97TikbGfYfvqsYr8PadaxSD_fNl-TBIi3WmBwabukUZeNn/exec";
+    "https://script.google.com/macros/s/AKfycbxQ9XBZrSZO4zBf-TCygZMIpzCo889crF_B1hP1taO7snF5ufrM56LaF3S_hZEgiv3E_Q/exec";
 
-  //   let correo_emi = "pruebajfdm@gmail.com";
+  //let correo_emi = "pruebajfdm@gmail.com";
 
   let correo_emi = "seleccion@vivealaddin.com";
+
+  const edad_reclu = calcularEdad(fec_nac_reclu.value, fecha);
+
   let nombre_comp_reclu = nombre_reclu.value + " " + apellido_reclu.value;
 
   let foto_entre_val = foto_input.files?.[0];
@@ -116,6 +149,7 @@ async function loadInfo() {
     Estatur_reclu: estatura_reclu.value,
     Foto_file: base64,
     Correo_emi: correo_emi,
+    Edad_reclu: edad_reclu + " Años",
   };
 
   Swal.fire({
