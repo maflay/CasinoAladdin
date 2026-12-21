@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Presentadoras de Juego Online — Convocatoria de Estudio</title>
+  <link rel="stylesheet" href="/reclutamiento/style.css">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
     globalThis.tailwind = globalThis.tailwind || {};
@@ -135,6 +136,14 @@
 </head>
 
 <body class="bg-surface text-on-surface font-body antialiased">
+    <div class="loader" id="loading">
+    <div class="loader-img">
+      <img id="logo_general_brand" src="/resources/logo-aladdin-rojo.png" alt="Logo" />
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill"></div>
+    </div>
+  </div>
   <div
     class="min-h-[1024px] flex flex-col bg-gradient-to-b from-azul-polvo via-surface to-surface-container-lowest text-on-surface"
     data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -144,17 +153,17 @@
       <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
         <a href="#inicio"
           class="flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
-          <img src="/components/reclutamiento/assets/logo_cc.png"
+          <img src="/reclutamiento/assets/logo_cc.png"
             alt="Logo CC Estudios" class="w-10 h-10 rounded-full object-cover shrink-0">
           <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-wide">CC
             Estudios</span>
         </a>
 
         <nav aria-label="Navegación principal" class="flex items-center gap-gutter-lg">
-          <a href="#sobre-el-rol"
+          <!-- <a href="#sobre-el-rol"
             class="hidden sm:inline-block font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
             <span data-design-text-token="label-lg">Sobre el puesto</span>
-          </a>
+          </a> -->
           <a href="#postulacion" data-component-id="button-primary" data-component-type="button"
             data-component-variant="primary"
             class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
@@ -243,7 +252,7 @@
           <div class="lg:col-span-6">
             <figure class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low">
               <div class="relative">
-                <img src="/components/reclutamiento/assets/image_1.png"
+                <img src="/reclutamiento/assets/image_1.png"
                   alt="Presentadora en mesa de baccarat dentro del estudio de transmisión en vivo"
                   class="w-full aspect-video object-cover">
                 <div
@@ -277,7 +286,7 @@
           </div>
 
           <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl">
-            <form id="recruitment-form" class="flex flex-col gap-gutter-lg" novalidate>
+            <form onsubmit="return false;" id="recruitment-form" class="flex flex-col gap-gutter-lg" novalidate>
 
               <!-- 2-Column Grid for Basic Fields -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
@@ -287,7 +296,7 @@
                   data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nombre
                     *</span>
-                  <input type="text" name="nombre" required placeholder="Ej. Valentina"
+                  <input id="nombre_reclu" type="text" name="nombre" required placeholder="Ej. Valentina"
                     class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
                 </label>
 
@@ -296,7 +305,7 @@
                   data-component-variant="text" class="flex flex-col gap-gutter-xs">
                   <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Apellido
                     *</span>
-                  <input type="text" name="apellido" required placeholder="Ej. Rojas"
+                  <input id="apellido_reclu" type="text" name="apellido" required placeholder="Ej. Rojas"
                     class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
                 </label>
 
@@ -310,7 +319,7 @@
                       class="absolute left-3.5 text-primary pointer-events-none flex items-center">
                       <span class="material-symbols-outlined text-[20px]">smartphone</span>
                     </span>
-                    <input type="tel" name="celular" required inputmode="tel" placeholder="300 000 0000"
+                    <input id="celular_reclu" type="tel" name="celular" required inputmode="tel" placeholder="300 000 0000"
                       class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
                   </div>
                 </label>
@@ -325,7 +334,7 @@
                       class="absolute left-3.5 text-primary pointer-events-none flex items-center">
                       <span class="material-symbols-outlined text-[20px]">chat</span>
                     </span>
-                    <input type="tel" name="whatsapp" required inputmode="tel" placeholder="+57 300 000 0000"
+                    <input id="whatsapp_reclu" type="tel" name="whatsapp" required inputmode="tel" placeholder="+57 300 000 0000"
                       class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
                   </div>
                 </label>
@@ -340,7 +349,7 @@
                       class="absolute left-3.5 text-primary pointer-events-none flex items-center">
                       <span class="material-symbols-outlined text-[20px]">alternate_email</span>
                     </span>
-                    <input type="text" name="instagram" required placeholder="@tu_usuario"
+                    <input id="instagram_reclu" type="text" name="instagram" required placeholder="@tu_usuario"
                       class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
                   </div>
                 </label>
@@ -355,7 +364,7 @@
                       class="absolute left-3.5 text-primary pointer-events-none flex items-center">
                       <span class="material-symbols-outlined text-[20px]">location_on</span>
                     </span>
-                    <input type="text" name="ciudad" required placeholder="Ej. Medellín"
+                    <input id="ciudad_reclu" type="text" name="ciudad" required placeholder="Ej. Medellín"
                       class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
                   </div>
                 </label>
@@ -370,7 +379,7 @@
                       class="absolute left-3.5 text-primary pointer-events-none flex items-center">
                       <span class="material-symbols-outlined text-[20px]">calendar_today</span>
                     </span>
-                    <input type="date" name="fecha_nacimiento" required
+                    <input id="fec_nac_reclu" type="date" name="fecha_nacimiento" required
                       class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
                   </div>
                 </label>
@@ -385,7 +394,7 @@
                       class="absolute left-3.5 text-primary pointer-events-none flex items-center">
                       <span class="material-symbols-outlined text-[20px]">straighten</span>
                     </span>
-                    <input type="number" name="estatura" required min="140" max="210" inputmode="numeric"
+                    <input id="estatura_reclu" type="number" name="estatura" required min="140" max="210" inputmode="numeric"
                       placeholder="Ej. 168"
                       class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
                   </div>
@@ -461,7 +470,7 @@
                 class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tus
                   datos se usan únicamente para este proceso de selección.</span>
-                <button type="submit" data-component-id="button-primary" data-component-type="button"
+                <button id="btn_send_reclu" type="submit" data-component-id="button-primary" data-component-type="button"
                   data-component-variant="primary"
                   class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                   <span data-design-text-token="label-lg">Enviar postulación</span>
@@ -488,7 +497,9 @@
     </footer>
 
   </div>
-
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="/reclutamiento/script.js"></script>
   <script>
     (function () {
       var form = document.getElementById('recruitment-form');
@@ -523,24 +534,24 @@
         });
       }
 
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          formError.hidden = true;
-          formSuccess.hidden = true;
+    //   if (form) {
+    //     form.addEventListener('submit', function (e) {
+    //       e.preventDefault();
+    //       formError.hidden = true;
+    //       formSuccess.hidden = true;
 
-          if (!form.checkValidity()) {
-            formError.hidden = false;
-            return;
-          }
+    //       if (!form.checkValidity()) {
+    //         formError.hidden = false;
+    //         return;
+    //       }
 
-          formSuccess.hidden = false;
-          form.reset();
-          fotoFilename.textContent = 'Sube una foto de rostro o cuerpo entero';
-          fotoPreviewImg.src = '';
-          fotoPreviewWrap.hidden = true;
-        });
-      }
+    //       formSuccess.hidden = false;
+    //       form.reset();
+    //       fotoFilename.textContent = 'Sube una foto de rostro o cuerpo entero';
+    //       fotoPreviewImg.src = '';
+    //       fotoPreviewWrap.hidden = true;
+    //     });
+    //   }
     })();
   </script>
 

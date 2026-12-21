@@ -1,0 +1,178 @@
+window.addEventListener("load", () => {
+  document.getElementById("loading").style.display = "none";
+});
+
+document.getElementById("btn_send_reclu").addEventListener("click", () => {
+  loadInfo();
+});
+
+function compressImage(
+  file,
+  { maxWidth = 800, maxHeight = 800, quality = 0.7 } = {},
+) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onerror = () => reject(reader.error);
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+
+        const ratio = Math.min(maxWidth / width, maxHeight / height, 1);
+        width = width * ratio;
+        height = height * ratio;
+
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        resolve(dataUrl);
+      };
+      img.onerror = (err) => reject(err);
+      img.src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+async function loadInfo() {
+  let nombre_reclu = document.getElementById("nombre_reclu");
+  let apellido_reclu = document.getElementById("apellido_reclu");
+  let celular_reclu = document.getElementById("celular_reclu");
+  let whatsapp_reclu = document.getElementById("whatsapp_reclu");
+  let instagram_reclu = document.getElementById("instagram_reclu");
+  let ciudad_reclu = document.getElementById("ciudad_reclu");
+  let fec_nac_reclu = document.getElementById("fec_nac_reclu");
+  let estatura_reclu = document.getElementById("estatura_reclu");
+  let foto_input = document.getElementById("foto-input");
+  var fotoFilename = document.getElementById("foto-filename");
+  var fotoPreviewWrap = document.getElementById("foto-preview-wrap");
+  var fotoPreviewImg = document.getElementById("foto-preview-img");
+
+  if (
+    !nombre_reclu.value ||
+    !apellido_reclu.value ||
+    !celular_reclu.value ||
+    !whatsapp_reclu.value ||
+    !instagram_reclu.value ||
+    !ciudad_reclu.value ||
+    !fec_nac_reclu.value ||
+    !estatura_reclu.value ||
+    !foto_input.files.length
+  ) {
+    Swal.fire({
+      icon: "warning",
+      title: "Campos en Blanco",
+    });
+    return;
+  }
+
+  const fechaCompleta = new Date().toLocaleString("es-CO", {
+    timeZone: "America/Bogota",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
+  const [fecha, hora] = fechaCompleta.split(", ");
+
+  let url =
+    "https://script.google.com/macros/s/AKfycbzEyAe7IyaE7Eii7P3Xjn97TikbGfYfvqsYr8PadaxSD_fNl-TBIi3WmBwabukUZeNn/exec";
+
+  let correo_emi = "pruebajfdm@gmail.com";
+
+  //   let correo_emi = "seleccion@vivealaddin.com";
+  let nombre_comp_reclu = nombre_reclu.value + " " + apellido_reclu.value;
+
+  let foto_entre_val = foto_input.files?.[0];
+
+  const base64 = await compressImage(foto_entre_val, {
+    maxWidth: 800,
+    maxHeight: 800,
+    quality: 0.9,
+  });
+
+  let data_reclu = {
+    tipo: "reclutamiento",
+    Url_folder: "1T9F3hci9FJgZm0M_PmM4AudNV-L_ggZ_",
+    Hora: hora,
+    Fecha: fecha,
+    Nombre_compl_reclu: nombre_comp_reclu,
+    Celular_recl: celular_reclu.value,
+    Whatsapp_reclu: whatsapp_reclu.value,
+    Insta_reclu: instagram_reclu.value,
+    Ciudad_reclu: ciudad_reclu.value,
+    Fecha_naci_reclu: fec_nac_reclu.value,
+    Estatur_reclu: estatura_reclu.value,
+    Foto_file: base64,
+    Correo_emi: correo_emi,
+  };
+
+  Swal.fire({
+    title: "Estas Segur@?",
+    text: "Revisa tu información antes del envió!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#9e7a2dff",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Si, estoy de acuerdo!",
+    heightAuto: false,
+    allowOutsideClick: false,
+    customClass: {
+      popup: "mi-popup",
+      title: "mi-titulo",
+    },
+  }).then((result) => {
+    if (result.isConfirmed) {
+      document.getElementById("loading").style.display = "flex";
+      fetch(url, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(data_reclu),
+      })
+        .then((res) => res.text())
+        .then(() => {
+          document.getElementById("loading").style.display = "none";
+          nombre_reclu.value = "";
+          apellido_reclu.value = "";
+          celular_reclu.value = "";
+          whatsapp_reclu.value = "";
+          instagram_reclu.value = "";
+          ciudad_reclu.value = "";
+          fec_nac_reclu.value = "";
+          estatura_reclu.value = "";
+          foto_input.value = "";
+          fotoFilename.textContent = "Sube una foto de rostro o cuerpo entero";
+          fotoPreviewImg.src = "";
+          fotoPreviewWrap.hidden = true;
+          Swal.fire({
+            icon: "success",
+            title: "Su solicitud ha sido enviada con exíto",
+          });
+        })
+        .catch((err) => {
+          document.getElementById("loading").style.display = "none";
+          Swal.fire({
+            title: "Error en el envio!",
+            html: `No se pudo enviar el registro por favor intentalo mas tarde.`,
+            icon: "success",
+            allowOutsideClick: false,
+            customClass: {
+              popup: "mi-popup",
+              title: "mi-titulo",
+            },
+          });
+        });
+    }
+  });
+}
