@@ -89,9 +89,9 @@ async function loadInfo() {
   let url =
     "https://script.google.com/macros/s/AKfycbzEyAe7IyaE7Eii7P3Xjn97TikbGfYfvqsYr8PadaxSD_fNl-TBIi3WmBwabukUZeNn/exec";
 
-  let correo_emi = "pruebajfdm@gmail.com";
+  //   let correo_emi = "pruebajfdm@gmail.com";
 
-  //   let correo_emi = "seleccion@vivealaddin.com";
+  let correo_emi = "seleccion@vivealaddin.com";
   let nombre_comp_reclu = nombre_reclu.value + " " + apellido_reclu.value;
 
   let foto_entre_val = foto_input.files?.[0];

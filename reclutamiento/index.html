@@ -2,558 +2,606 @@
 <html lang="es">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Presentadoras de Juego Online — Convocatoria de Estudio</title>
-  <link rel="stylesheet" href="/reclutamiento/style.css">
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-    globalThis.tailwind = globalThis.tailwind || {};
-    globalThis.tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'azul-polvo': '#BFDDF0',
-            'negro-azabache': '#0B0B0D',
-            'rojo-amapola': '#E6291F',
-            'primary': '#C00006',
-            'on-primary': '#FFFFFF',
-            'primary-container': '#E6291F',
-            'on-primary-container': '#070707',
-            'secondary': '#0B0B0D',
-            'on-secondary': '#FFFFFF',
-            'secondary-container': '#0B0B0D',
-            'on-secondary-container': '#FFFFFF',
-            'error': '#BA1A1A',
-            'on-error': '#FFFFFF',
-            'error-container': '#FFDAD6',
-            'on-error-container': '#93000A',
-            'background': '#F5FAFF',
-            'on-background': '#0B0B0D',
-            'surface': '#F5FAFF',
-            'surface-dim': '#C0DEF1',
-            'surface-bright': '#FFFFFF',
-            'surface-container-lowest': '#FFFFFF',
-            'surface-container-low': '#FFFFFF',
-            'surface-container': '#E8F5FF',
-            'surface-container-high': '#DCF1FF',
-            'surface-container-highest': '#C9E7FA',
-            'on-surface': '#0B0B0D',
-            'surface-variant': '#E2F3FF',
-            'on-surface-variant': '#2E4A5A',
-            'outline': '#5E7B8C',
-            'outline-variant': '#ADCBDD',
-            'inverse-surface': '#0B0B0D',
-            'inverse-on-surface': '#FFFFFF',
-            'inverse-primary': '#FFB4A9',
-            'shadow': '#000000',
-            'scrim': '#000000',
-          },
-          borderRadius: {
-            'sm': '4px',
-            'DEFAULT': '8px',
-            'md': '12px',
-            'lg': '16px',
-            'xl': '24px',
-            'full': '9999px',
-          },
-          spacing: {
-            'gutter-xs': '4px',
-            'gutter-sm': '8px',
-            'gutter-md': '16px',
-            'gutter-lg': '24px',
-            'gutter-xl': '32px',
-            'section': '64px',
-            'page-margin': '24px',
-          },
-          fontFamily: {
-            'display': ['"Cormorant Garamond"', 'sans-serif'],
-            'headline': ['"Cormorant Garamond"', 'sans-serif'],
-            'title': ['"Lato"', 'sans-serif'],
-            'body': ['"Lato"', 'sans-serif'],
-            'label': ['"Lato"', 'sans-serif'],
-            'mono': ['"Spline Sans Mono"', 'monospace'],
-          },
-          fontSize: {
-            'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
-            'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
-            'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
-            'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
-            'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-            'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
-            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
-            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-            'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
-            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
-            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
-            'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-          },
-          transitionDuration: {
-            'state-change': '150ms',
-            'surface-enter': '250ms',
-          },
-          transitionDelay: {
-            'state-change': '0ms',
-            'surface-enter': '0ms',
-          },
-          transitionTimingFunction: {
-            'state-change': 'ease-out',
-            'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-          },
-        },
-      },
-    };
-    if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;display=swap"
-    rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
-    rel="stylesheet">
-  <style>
-    .material-symbols-outlined,
-    .material-symbols-rounded,
-    .material-symbols-sharp,
-    .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentadoras de Juego Online — Convocatoria de Estudio</title>
+    <link rel="stylesheet" href="/reclutamiento/style.css">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+        globalThis.tailwind = globalThis.tailwind || {};
+        globalThis.tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'azul-polvo': '#BFDDF0',
+                        'negro-azabache': '#0B0B0D',
+                        'rojo-amapola': '#E6291F',
+                        'primary': '#C00006',
+                        'on-primary': '#FFFFFF',
+                        'primary-container': '#E6291F',
+                        'on-primary-container': '#070707',
+                        'secondary': '#0B0B0D',
+                        'on-secondary': '#FFFFFF',
+                        'secondary-container': '#0B0B0D',
+                        'on-secondary-container': '#FFFFFF',
+                        'error': '#BA1A1A',
+                        'on-error': '#FFFFFF',
+                        'error-container': '#FFDAD6',
+                        'on-error-container': '#93000A',
+                        'background': '#F5FAFF',
+                        'on-background': '#0B0B0D',
+                        'surface': '#F5FAFF',
+                        'surface-dim': '#C0DEF1',
+                        'surface-bright': '#FFFFFF',
+                        'surface-container-lowest': '#FFFFFF',
+                        'surface-container-low': '#FFFFFF',
+                        'surface-container': '#E8F5FF',
+                        'surface-container-high': '#DCF1FF',
+                        'surface-container-highest': '#C9E7FA',
+                        'on-surface': '#0B0B0D',
+                        'surface-variant': '#E2F3FF',
+                        'on-surface-variant': '#2E4A5A',
+                        'outline': '#5E7B8C',
+                        'outline-variant': '#ADCBDD',
+                        'inverse-surface': '#0B0B0D',
+                        'inverse-on-surface': '#FFFFFF',
+                        'inverse-primary': '#FFB4A9',
+                        'shadow': '#000000',
+                        'scrim': '#000000',
+                    },
+                    borderRadius: {
+                        'sm': '4px',
+                        'DEFAULT': '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '24px',
+                        'full': '9999px',
+                    },
+                    spacing: {
+                        'gutter-xs': '4px',
+                        'gutter-sm': '8px',
+                        'gutter-md': '16px',
+                        'gutter-lg': '24px',
+                        'gutter-xl': '32px',
+                        'section': '64px',
+                        'page-margin': '24px',
+                    },
+                    fontFamily: {
+                        'display': ['"Cormorant Garamond"', 'sans-serif'],
+                        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+                        'title': ['"Lato"', 'sans-serif'],
+                        'body': ['"Lato"', 'sans-serif'],
+                        'label': ['"Lato"', 'sans-serif'],
+                        'mono': ['"Spline Sans Mono"', 'monospace'],
+                    },
+                    fontSize: {
+                        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+                        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+                        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+                        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+                        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+                        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+                        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '700' }],
+                        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+                        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+                        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+                        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+                        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+                    },
+                    transitionDuration: {
+                        'state-change': '150ms',
+                        'surface-enter': '250ms',
+                    },
+                    transitionDelay: {
+                        'state-change': '0ms',
+                        'surface-enter': '0ms',
+                    },
+                    transitionTimingFunction: {
+                        'state-change': 'ease-out',
+                        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+                    },
+                },
+            },
+        };
+        if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono&amp;display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet">
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
 
-    [hidden] {
-      display: none !important;
-    }
-  </style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
 </head>
 
 <body class="bg-surface text-on-surface font-body antialiased">
     <div class="loader" id="loading">
-    <div class="loader-img">
-      <img id="logo_general_brand" src="/resources/logo-aladdin-rojo.png" alt="Logo" />
+        <div class="loader-img">
+            <img id="logo_general_brand" src="/resources/logo-aladdin-rojo.png" alt="Logo" />
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill"></div>
+        </div>
     </div>
-    <div class="progress-bar">
-      <div class="progress-fill"></div>
-    </div>
-  </div>
-  <div
-    class="min-h-[1024px] flex flex-col bg-gradient-to-b from-azul-polvo via-surface to-surface-container-lowest text-on-surface"
-    data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="min-h-[1024px] flex flex-col bg-gradient-to-b from-azul-polvo via-surface to-surface-container-lowest text-on-surface"
+        data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Top Navigation -->
-    <header class="border-b border-outline-variant bg-surface-container-lowest/90">
-      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-        <a href="#inicio"
-          class="flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
-          <img src="/reclutamiento/assets/logo_cc.png"
-            alt="Logo CC Estudios" class="w-10 h-10 rounded-full object-cover shrink-0">
-          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-wide">CC
-            Estudios</span>
-        </a>
+        <!-- Top Navigation -->
+        <header class="border-b border-outline-variant bg-surface-container-lowest/90">
+            <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+                <a href="#inicio"
+                    class="flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">
+                    <img src="/reclutamiento/assets/logo_cc.png" alt="Logo CC Estudios"
+                        class="w-10 h-10 rounded-full object-cover shrink-0">
+                    <span data-design-text-token="title-lg"
+                        class="font-headline text-title-lg text-on-surface tracking-wide">CC
+                        Estudios</span>
+                </a>
 
-        <nav aria-label="Navegación principal" class="flex items-center gap-gutter-lg">
-          <!-- <a href="#sobre-el-rol"
+                <nav aria-label="Navegación principal" class="flex items-center gap-gutter-lg">
+                    <!-- <a href="#sobre-el-rol"
             class="hidden sm:inline-block font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">
             <span data-design-text-token="label-lg">Sobre el puesto</span>
           </a> -->
-          <a href="#postulacion" data-component-id="button-primary" data-component-type="button"
-            data-component-variant="primary"
-            class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <span data-design-text-token="label-lg">Postularme</span>
-          </a>
-        </nav>
-      </div>
-    </header>
-
-    <main id="inicio" class="flex-1">
-
-      <!-- Hero Section -->
-      <section class="py-section border-b border-outline-variant bg-transparent">
-        <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-
-          <!-- Left Column: Headline, Brief Explanation & Studio Highlights -->
-          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
-            <div
-              class="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">videocam</span>
-              <span data-design-text-token="label-sm"
-                class="font-label text-label-sm uppercase tracking-wider">Convocatoria abierta · Estudio en vivo</span>
+                    <a href="#postulacion" data-component-id="button-primary" data-component-type="button"
+                        data-component-variant="primary"
+                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                        <span data-design-text-token="label-lg">Postularme</span>
+                    </a>
+                </nav>
             </div>
+        </header>
 
-            <div class="flex flex-col gap-gutter-md">
-              <h1 data-component-id="typography-display" data-component-type="typography"
-                data-component-variant="display" data-design-text-token="display-lg"
-                class="font-display text-display-lg-mobile md:text-display-lg text-negro-azabache text-balance">
-                Presentadoras de Juego Online</h1>
+        <main id="inicio" class="flex-1">
 
-              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body"
-                data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty max-w-prose">
-                Sé la anfitriona de nuestras mesas de baccarat en vivo desde un estudio profesional con iluminación
-                cinematográfica y producción en tiempo real.</p>
-
-              <p data-design-text-token="body-md"
-                class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">Buscamos mujeres
-                carismáticas, puntuales y con excelente presencia frente a cámara. No necesitas experiencia previa en
-                casino: te brindamos capacitación paga, vestuario de gala y acompañamiento constante.</p>
-            </div>
-
-            <!-- 3 Circular Gold-Ring Studio Badges (inspired by reference image) -->
-            <div id="sobre-el-rol" class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
-              <div
-                class="flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
-                <span
-                  class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary">
-                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">casino</span>
-                </span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Mesas de
-                  Baccarat</span>
-              </div>
-
-              <div
-                class="flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
-                <span
-                  class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary">
-                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">live_tv</span>
-                </span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Estudio en
-                  vivo</span>
-              </div>
-
-              <div
-                class="flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
-                <span
-                  class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary">
-                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
-                </span>
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Capacitación
-                  paga</span>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-              <a href="#postulacion" data-component-id="button-primary" data-component-type="button"
-                data-component-variant="primary"
-                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <span data-design-text-token="label-lg">Completar formulario</span>
-                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_downward</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right Column: Studio & Baccarat Table Atmosphere Photo -->
-          <div class="lg:col-span-6">
-            <figure class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low">
-              <div class="relative">
-                <img src="/reclutamiento/assets/image_1.png"
-                  alt="Presentadora en mesa de baccarat dentro del estudio de transmisión en vivo"
-                  class="w-full aspect-video object-cover">
+            <!-- Hero Section -->
+            <section class="py-section border-b border-outline-variant bg-transparent">
                 <div
-                  class="px-gutter-lg py-gutter-md bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between gap-gutter-md">
-                  <div class="flex items-center gap-gutter-sm">
-                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">videocam</span>
-                    <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ambiente
-                      real de estudio · Mesas de Baccarat</span>
-                  </div>
-                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Turnos
-                    rotativos</span>
-                </div>
-              </div>
-            </figure>
-          </div>
+                    class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
-        </div>
-      </section>
+                    <!-- Left Column: Headline, Brief Explanation & Studio Highlights -->
+                    <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+                        <div
+                            class="inline-flex items-center gap-gutter-sm self-start px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
+                            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">videocam</span>
+                            <span data-design-text-token="label-sm"
+                                class="font-label text-label-sm uppercase tracking-wider">Convocatoria abierta · Estudio
+                                en vivo</span>
+                        </div>
 
-      <!-- Recruitment Form Section -->
-      <section id="postulacion" class="py-section bg-transparent">
-        <div class="max-w-4xl mx-auto px-page-margin">
-          <div class="flex flex-col gap-gutter-sm text-center mb-gutter-xl">
-            <h2 data-design-text-token="headline-lg"
-              class="font-headline text-headline-lg-mobile md:text-headline-lg text-negro-azabache text-balance">
-              Formulario de postulación</h2>
-            <p data-design-text-token="body-md"
-              class="font-body text-body-md text-on-surface-variant max-w-prose mx-auto text-pretty">Diligencia tus
-              datos básicos y adjunta una fotografía reciente. Nuestro equipo de talento se pondrá en contacto contigo
-              por WhatsApp.</p>
-          </div>
+                        <div class="flex flex-col gap-gutter-md">
+                            <h1 data-component-id="typography-display" data-component-type="typography"
+                                data-component-variant="display" data-design-text-token="display-lg"
+                                class="font-display text-display-lg-mobile md:text-display-lg text-negro-azabache text-balance">
+                                Presentadoras de Juego Online</h1>
 
-          <div class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl">
-            <form onsubmit="return false;" id="recruitment-form" class="flex flex-col gap-gutter-lg" novalidate>
+                            <p data-component-id="typography-body" data-component-type="typography"
+                                data-component-variant="body" data-design-text-token="body-lg"
+                                class="font-body text-body-lg text-on-surface text-pretty max-w-prose">
+                                Sé la anfitriona de nuestras mesas de baccarat en vivo desde un estudio profesional con
+                                iluminación
+                                cinematográfica y producción en tiempo real.</p>
 
-              <!-- 2-Column Grid for Basic Fields -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+                            <p data-design-text-token="body-md"
+                                class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">Buscamos
+                                mujeres
+                                carismáticas, puntuales y con excelente presencia frente a cámara. No necesitas
+                                experiencia previa en
+                                casino: te brindamos capacitación paga, vestuario de gala y acompañamiento constante.
+                            </p>
+                        </div>
 
-                <!-- 1. Nombre -->
-                <label data-component-id="input-field-text" data-component-type="input-field"
-                  data-component-variant="text" class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Nombre
-                    *</span>
-                  <input id="nombre_reclu" type="text" name="nombre" required placeholder="Ej. Valentina"
-                    class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
-                </label>
+                        <!-- 3 Circular Gold-Ring Studio Badges (inspired by reference image) -->
+                        <div id="sobre-el-rol" class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+                            <div
+                                class="flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+                                <span
+                                    class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">casino</span>
+                                </span>
+                                <span data-design-text-token="label-lg"
+                                    class="font-label text-label-lg text-on-surface">Mesas de
+                                    Baccarat</span>
+                            </div>
 
-                <!-- 2. Apellido -->
-                <label data-component-id="input-field-text" data-component-type="input-field"
-                  data-component-variant="text" class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Apellido
-                    *</span>
-                  <input id="apellido_reclu" type="text" name="apellido" required placeholder="Ej. Rojas"
-                    class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
-                </label>
+                            <div
+                                class="flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+                                <span
+                                    class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-[24px]"
+                                        aria-hidden="true">live_tv</span>
+                                </span>
+                                <span data-design-text-token="label-lg"
+                                    class="font-label text-label-lg text-on-surface">Estudio en
+                                    vivo</span>
+                            </div>
 
-                <!-- 3. Celular -->
-                <label data-component-id="input-field-icon" data-component-type="input-field"
-                  data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Celular
-                    *</span>
-                  <div class="relative flex items-center">
-                    <span aria-hidden="true"
-                      class="absolute left-3.5 text-primary pointer-events-none flex items-center">
-                      <span class="material-symbols-outlined text-[20px]">smartphone</span>
-                    </span>
-                    <input id="celular_reclu" type="tel" name="celular" required inputmode="tel" placeholder="300 000 0000"
-                      class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
-                  </div>
-                </label>
+                            <div
+                                class="flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+                                <span
+                                    class="w-12 h-12 rounded-full border border-primary flex items-center justify-center text-primary">
+                                    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+                                </span>
+                                <span data-design-text-token="label-lg"
+                                    class="font-label text-label-lg text-on-surface">Capacitación
+                                    paga</span>
+                            </div>
+                        </div>
 
-                <!-- 4. WhatsApp -->
-                <label data-component-id="input-field-icon" data-component-type="input-field"
-                  data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">WhatsApp
-                    *</span>
-                  <div class="relative flex items-center">
-                    <span aria-hidden="true"
-                      class="absolute left-3.5 text-primary pointer-events-none flex items-center">
-                      <span class="material-symbols-outlined text-[20px]">chat</span>
-                    </span>
-                    <input id="whatsapp_reclu" type="tel" name="whatsapp" required inputmode="tel" placeholder="+57 300 000 0000"
-                      class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
-                  </div>
-                </label>
-
-                <!-- 5. Instagram -->
-                <label data-component-id="input-field-icon" data-component-type="input-field"
-                  data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Instagram
-                    *</span>
-                  <div class="relative flex items-center">
-                    <span aria-hidden="true"
-                      class="absolute left-3.5 text-primary pointer-events-none flex items-center">
-                      <span class="material-symbols-outlined text-[20px]">alternate_email</span>
-                    </span>
-                    <input id="instagram_reclu" type="text" name="instagram" required placeholder="@tu_usuario"
-                      class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
-                  </div>
-                </label>
-
-                <!-- 6. Ciudad -->
-                <label data-component-id="input-field-icon" data-component-type="input-field"
-                  data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Ciudad
-                    *</span>
-                  <div class="relative flex items-center">
-                    <span aria-hidden="true"
-                      class="absolute left-3.5 text-primary pointer-events-none flex items-center">
-                      <span class="material-symbols-outlined text-[20px]">location_on</span>
-                    </span>
-                    <input id="ciudad_reclu" type="text" name="ciudad" required placeholder="Ej. Medellín"
-                      class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
-                  </div>
-                </label>
-
-                <!-- 7. Fecha de Nacimiento -->
-                <label data-component-id="input-field-icon" data-component-type="input-field"
-                  data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Fecha de
-                    Nacimiento *</span>
-                  <div class="relative flex items-center">
-                    <span aria-hidden="true"
-                      class="absolute left-3.5 text-primary pointer-events-none flex items-center">
-                      <span class="material-symbols-outlined text-[20px]">calendar_today</span>
-                    </span>
-                    <input id="fec_nac_reclu" type="date" name="fecha_nacimiento" required
-                      class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
-                  </div>
-                </label>
-
-                <!-- 8. Estatura -->
-                <label data-component-id="input-field-icon" data-component-type="input-field"
-                  data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
-                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Estatura (cm)
-                    *</span>
-                  <div class="relative flex items-center">
-                    <span aria-hidden="true"
-                      class="absolute left-3.5 text-primary pointer-events-none flex items-center">
-                      <span class="material-symbols-outlined text-[20px]">straighten</span>
-                    </span>
-                    <input id="estatura_reclu" type="number" name="estatura" required min="140" max="210" inputmode="numeric"
-                      placeholder="Ej. 168"
-                      class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
-                  </div>
-                </label>
-
-              </div>
-
-              <!-- 9. Foto (Full-width upload zone) -->
-              <div class="flex flex-col gap-gutter-xs">
-                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Foto reciente
-                  *</span>
-                <label for="foto-input"
-                  class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container-lowest border border-dashed border-outline-variant hover:border-primary cursor-pointer transition-colors duration-state-change ease-state-change">
-                  <div class="flex items-center gap-gutter-md">
-                    <span
-                      class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
-                      <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_camera</span>
-                    </span>
-                    <div class="flex flex-col gap-gutter-xs">
-                      <span id="foto-filename" data-design-text-token="body-md"
-                        class="font-body text-body-md text-on-surface">Sube una foto de rostro o cuerpo entero</span>
-                      <span data-design-text-token="label-sm"
-                        class="font-label text-label-sm text-on-surface-variant">JPG, PNG o WEBP · Máximo 10 MB</span>
+                        <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                            <a href="#postulacion" data-component-id="button-primary" data-component-type="button"
+                                data-component-variant="primary"
+                                class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                <span data-design-text-token="label-lg">Completar formulario</span>
+                                <span class="material-symbols-outlined text-[20px]"
+                                    aria-hidden="true">arrow_downward</span>
+                            </a>
+                        </div>
                     </div>
-                  </div>
 
-                  <span data-component-id="button-with-icon" data-component-type="button"
-                    data-component-variant="with-icon"
-                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg shrink-0">
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
-                    <span data-design-text-token="label-lg">Seleccionar foto</span>
-                  </span>
+                    <!-- Right Column: Studio & Baccarat Table Atmosphere Photo -->
+                    <div class="lg:col-span-6">
+                        <figure
+                            class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low">
+                            <div class="relative">
+                                <img src="/reclutamiento/assets/image_1.png"
+                                    alt="Presentadora en mesa de baccarat dentro del estudio de transmisión en vivo"
+                                    class="w-full aspect-video object-cover">
+                                <div
+                                    class="px-gutter-lg py-gutter-md bg-surface-container-lowest border-t border-outline-variant flex items-center justify-between gap-gutter-md">
+                                    <div class="flex items-center gap-gutter-sm">
+                                        <span class="material-symbols-outlined text-[18px] text-primary"
+                                            aria-hidden="true">videocam</span>
+                                        <span data-design-text-token="label-lg"
+                                            class="font-label text-label-lg text-on-surface">Ambiente
+                                            real de estudio · Mesas de Baccarat</span>
+                                    </div>
+                                    <span data-design-text-token="label-sm"
+                                        class="font-label text-label-sm text-primary">Turnos
+                                        rotativos</span>
+                                </div>
+                            </div>
+                        </figure>
+                    </div>
 
-                  <input id="foto-input" name="foto" type="file" accept="image/*" required class="sr-only">
-                </label>
-
-                <div id="foto-preview-wrap" hidden
-                  class="mt-gutter-sm flex items-center gap-gutter-md p-gutter-sm rounded bg-surface-container border border-outline-variant">
-                  <img id="foto-preview-img" src alt="Vista previa de la fotografía seleccionada"
-                    class="w-16 h-16 rounded object-cover border border-outline-variant">
-                  <div class="flex-1">
-                    <p id="foto-preview-label" data-design-text-token="body-md"
-                      class="font-body text-body-md text-on-surface">Foto lista para enviar</p>
-                  </div>
-                  <button id="foto-clear-btn" data-component-id="button-icon" data-component-type="button"
-                    data-component-variant="icon" type="button" aria-label="Quitar foto"
-                    class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary">
-                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
-                  </button>
                 </div>
-              </div>
+            </section>
 
-              <!-- Error / Confirmation Feedback -->
-              <p id="form-error" role="alert" hidden data-design-text-token="body-md"
-                class="font-body text-body-md text-error bg-error-container/30 border border-error px-gutter-md py-3 rounded">
-                Por favor completa todos los campos obligatorios y adjunta tu foto antes de enviar.
-              </p>
+            <!-- Recruitment Form Section -->
+            <section id="postulacion" class="py-section bg-transparent">
+                <div class="max-w-4xl mx-auto px-page-margin">
+                    <div class="flex flex-col gap-gutter-sm text-center mb-gutter-xl">
+                        <h2 data-design-text-token="headline-lg"
+                            class="font-headline text-headline-lg-mobile md:text-headline-lg text-negro-azabache text-balance">
+                            Formulario de postulación</h2>
+                        <p data-design-text-token="body-md"
+                            class="font-body text-body-md text-on-surface-variant max-w-prose mx-auto text-pretty">
+                            Diligencia tus
+                            datos básicos y adjunta una fotografía reciente. Nuestro equipo de talento se pondrá en
+                            contacto contigo
+                            por WhatsApp.</p>
+                    </div>
 
-              <div id="form-success" hidden
-                class="flex items-start gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-primary">
-                <span class="material-symbols-outlined text-[24px] text-primary shrink-0"
-                  aria-hidden="true">check_circle</span>
-                <div class="flex flex-col gap-gutter-xs">
-                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">Postulación
-                    recibida</h3>
-                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Gracias por
-                    postularte. Revisaremos tu perfil y te escribiremos por WhatsApp en las próximas 48 horas.</p>
+                    <div
+                        class="rounded-lg bg-surface-container-low border border-outline-variant p-gutter-lg md:p-gutter-xl">
+                        <form onsubmit="return false;" id="recruitment-form" class="flex flex-col gap-gutter-lg"
+                            novalidate>
+
+                            <!-- 2-Column Grid for Basic Fields -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+                                <!-- 1. Nombre -->
+                                <label data-component-id="input-field-text" data-component-type="input-field"
+                                    data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                                    <span data-design-text-token="label-lg"
+                                        class="font-label text-label-lg text-on-surface">Nombre
+                                        *</span>
+                                    <input id="nombre_reclu" type="text" name="nombre" required
+                                        placeholder="Ej. Valentina"
+                                        class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                                </label>
+
+                                <!-- 2. Apellido -->
+                                <label data-component-id="input-field-text" data-component-type="input-field"
+                                    data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                                    <span data-design-text-token="label-lg"
+                                        class="font-label text-label-lg text-on-surface">Apellido
+                                        *</span>
+                                    <input id="apellido_reclu" type="text" name="apellido" required
+                                        placeholder="Ej. Rojas"
+                                        class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                                </label>
+
+                                <!-- 3. Celular -->
+                                <label data-component-id="input-field-icon" data-component-type="input-field"
+                                    data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                                    <span data-design-text-token="label-lg"
+                                        class="font-label text-label-lg text-on-surface">Celular
+                                        *</span>
+                                    <div class="relative flex items-center">
+                                        <span aria-hidden="true"
+                                            class="absolute left-3.5 text-primary pointer-events-none flex items-center">
+                                            <span class="material-symbols-outlined text-[20px]">smartphone</span>
+                                        </span>
+                                        <input id="celular_reclu" type="tel" name="celular" required inputmode="tel"
+                                            placeholder="300 000 0000"
+                                            class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                                    </div>
+                                </label>
+
+                                <!-- 4. WhatsApp -->
+                                <label data-component-id="input-field-icon" data-component-type="input-field"
+                                    data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                                    <span data-design-text-token="label-lg"
+                                        class="font-label text-label-lg text-on-surface">WhatsApp
+                                        *</span>
+                                    <div class="relative flex items-center">
+                                        <span aria-hidden="true"
+                                            class="absolute left-3.5 text-primary pointer-events-none flex items-center">
+                                            <span class="material-symbols-outlined text-[20px]">chat</span>
+                                        </span>
+                                        <input id="whatsapp_reclu" type="tel" name="whatsapp" required inputmode="tel"
+                                            placeholder="+57 300 000 0000"
+                                            class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                                    </div>
+                                </label>
+
+                                <!-- 5. Instagram -->
+                                <label data-component-id="input-field-icon" data-component-type="input-field"
+                                    data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                                    <span data-design-text-token="label-lg"
+                                        class="font-label text-label-lg text-on-surface">Instagram
+                                        *</span>
+                                    <div class="relative flex items-center">
+                                        <span aria-hidden="true"
+                                            class="absolute left-3.5 text-primary pointer-events-none flex items-center">
+                                            <span class="material-symbols-outlined text-[20px]">alternate_email</span>
+                                        </span>
+                                        <input id="instagram_reclu" type="text" name="instagram" required
+                                            placeholder="@tu_usuario"
+                                            class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                                    </div>
+                                </label>
+
+                                <!-- 6. Ciudad -->
+                                <label data-component-id="input-field-icon" data-component-type="input-field"
+                                    data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                                    <span data-design-text-token="label-lg"
+                                        class="font-label text-label-lg text-on-surface">Ciudad
+                                        *</span>
+                                    <div class="relative flex items-center">
+                                        <span aria-hidden="true"
+                                            class="absolute left-3.5 text-primary pointer-events-none flex items-center">
+                                            <span class="material-symbols-outlined text-[20px]">location_on</span>
+                                        </span>
+                                        <input id="ciudad_reclu" type="text" name="ciudad" required
+                                            placeholder="Ej. Medellín"
+                                            class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                                    </div>
+                                </label>
+
+                                <!-- 7. Fecha de Nacimiento -->
+                                <label data-component-id="input-field-icon" data-component-type="input-field"
+                                    data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                                    <span data-design-text-token="label-lg"
+                                        class="font-label text-label-lg text-on-surface">Fecha de
+                                        Nacimiento *</span>
+                                    <div class="relative flex items-center">
+                                        <span aria-hidden="true"
+                                            class="absolute left-3.5 text-primary pointer-events-none flex items-center">
+                                            <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                                        </span>
+                                        <input id="fec_nac_reclu" type="date" name="fecha_nacimiento" required
+                                            class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                                    </div>
+                                </label>
+
+                                <!-- 8. Estatura -->
+                                <label data-component-id="input-field-icon" data-component-type="input-field"
+                                    data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                                    <span data-design-text-token="label-lg"
+                                        class="font-label text-label-lg text-on-surface">Estatura (cm)
+                                        *</span>
+                                    <div class="relative flex items-center">
+                                        <span aria-hidden="true"
+                                            class="absolute left-3.5 text-primary pointer-events-none flex items-center">
+                                            <span class="material-symbols-outlined text-[20px]">straighten</span>
+                                        </span>
+                                        <input id="estatura_reclu" type="number" name="estatura" required min="140"
+                                            max="210" inputmode="numeric" placeholder="Ej. 168"
+                                            class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-11 pr-gutter-md py-3 font-mono text-mono-md tabular-nums text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change ease-state-change">
+                                    </div>
+                                </label>
+
+                            </div>
+
+                            <!-- 9. Foto (Full-width upload zone) -->
+                            <div class="flex flex-col gap-gutter-xs">
+                                <span data-design-text-token="label-lg"
+                                    class="font-label text-label-lg text-on-surface">Foto reciente
+                                    *</span>
+                                <label for="foto-input"
+                                    class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md p-gutter-lg rounded-md bg-surface-container-lowest border border-dashed border-outline-variant hover:border-primary cursor-pointer transition-colors duration-state-change ease-state-change">
+                                    <div class="flex items-center gap-gutter-md">
+                                        <span
+                                            class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                                            <span class="material-symbols-outlined text-[24px]"
+                                                aria-hidden="true">photo_camera</span>
+                                        </span>
+                                        <div class="flex flex-col gap-gutter-xs">
+                                            <span id="foto-filename" data-design-text-token="body-md"
+                                                class="font-body text-body-md text-on-surface">Sube una foto de rostro o
+                                                cuerpo entero</span>
+                                            <span data-design-text-token="label-sm"
+                                                class="font-label text-label-sm text-on-surface-variant">JPG, PNG o WEBP
+                                                · Máximo 10 MB</span>
+                                        </div>
+                                    </div>
+
+                                    <span data-component-id="button-with-icon" data-component-type="button"
+                                        data-component-variant="with-icon"
+                                        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-lg shrink-0">
+                                        <span class="material-symbols-outlined text-[18px]"
+                                            aria-hidden="true">upload</span>
+                                        <span data-design-text-token="label-lg">Seleccionar foto</span>
+                                    </span>
+
+                                    <input id="foto-input" name="foto" type="file" accept="image/*" required
+                                        class="sr-only">
+                                </label>
+
+                                <div id="foto-preview-wrap" hidden
+                                    class="mt-gutter-sm flex items-center gap-gutter-md p-gutter-sm rounded bg-surface-container border border-outline-variant">
+                                    <img id="foto-preview-img" src alt="Vista previa de la fotografía seleccionada"
+                                        class="w-16 h-16 rounded object-cover border border-outline-variant">
+                                    <div class="flex-1">
+                                        <p id="foto-preview-label" data-design-text-token="body-md"
+                                            class="font-body text-body-md text-on-surface">Foto lista para enviar</p>
+                                    </div>
+                                    <button id="foto-clear-btn" data-component-id="button-icon"
+                                        data-component-type="button" data-component-variant="icon" type="button"
+                                        aria-label="Quitar foto"
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high text-on-surface border border-outline-variant hover:border-primary">
+                                        <span class="material-symbols-outlined text-[18px]"
+                                            aria-hidden="true">close</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Error / Confirmation Feedback -->
+                            <p id="form-error" role="alert" hidden data-design-text-token="body-md"
+                                class="font-body text-body-md text-error bg-error-container/30 border border-error px-gutter-md py-3 rounded">
+                                Por favor completa todos los campos obligatorios y adjunta tu foto antes de enviar.
+                            </p>
+
+                            <div id="form-success" hidden
+                                class="flex items-start gap-gutter-md p-gutter-lg rounded-md bg-surface-container border border-primary">
+                                <span class="material-symbols-outlined text-[24px] text-primary shrink-0"
+                                    aria-hidden="true">check_circle</span>
+                                <div class="flex flex-col gap-gutter-xs">
+                                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-primary">
+                                        Postulación
+                                        recibida</h3>
+                                    <p data-design-text-token="body-md"
+                                        class="font-body text-body-md text-on-surface-variant">Gracias por
+                                        postularte. Revisaremos tu perfil y te escribiremos por WhatsApp en las próximas
+                                        48 horas.</p>
+                                </div>
+                            </div>
+
+                            <!-- Submit Action -->
+                            <div
+                                class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                                <span data-design-text-token="label-sm"
+                                    class="font-label text-label-sm text-on-surface-variant">Tus
+                                    datos se usan únicamente para este proceso de selección.</span>
+                                <button id="btn_send_reclu" type="submit" data-component-id="button-primary"
+                                    data-component-type="button" data-component-variant="primary"
+                                    class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                    <span data-design-text-token="label-lg">Enviar postulación</span>
+                                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
                 </div>
-              </div>
+            </section>
 
-              <!-- Submit Action -->
-              <div
-                class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tus
-                  datos se usan únicamente para este proceso de selección.</span>
-                <button id="btn_send_reclu" type="submit" data-component-id="button-primary" data-component-type="button"
-                  data-component-variant="primary"
-                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                  <span data-design-text-token="label-lg">Enviar postulación</span>
-                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
-                </button>
-              </div>
+        </main>
 
-            </form>
-          </div>
-        </div>
-      </section>
+        <!-- Footer -->
+        <footer class="border-t border-outline-variant bg-surface-container-lowest py-gutter-lg">
+            <div
+                class="max-w-6xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">CC
+                    Estudios ·
+                    Reclutamiento de Presentadoras de Juego Online</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Estudio
+                    de
+                    transmisión en vivo</span>
+            </div>
+        </footer>
 
-    </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="/reclutamiento/script.js"></script>
+    <script>
+        (function () {
+            var form = document.getElementById('recruitment-form');
+            var fotoInput = document.getElementById('foto-input');
+            var fotoFilename = document.getElementById('foto-filename');
+            var fotoPreviewWrap = document.getElementById('foto-preview-wrap');
+            var fotoPreviewImg = document.getElementById('foto-preview-img');
+            var fotoClearBtn = document.getElementById('foto-clear-btn');
+            var formError = document.getElementById('form-error');
+            var formSuccess = document.getElementById('form-success');
 
-    <!-- Footer -->
-    <footer class="border-t border-outline-variant bg-surface-container-lowest py-gutter-lg">
-      <div
-        class="max-w-6xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
-        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">CC Estudios ·
-          Reclutamiento de Presentadoras de Juego Online</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Estudio de
-          transmisión en vivo</span>
-      </div>
-    </footer>
+            if (fotoInput) {
+                fotoInput.addEventListener('change', function () {
+                    var file = fotoInput.files && fotoInput.files[0];
+                    if (!file) return;
+                    fotoFilename.textContent = file.name;
+                    var reader = new FileReader();
+                    reader.onload = function (e) {
+                        fotoPreviewImg.src = e.target.result;
+                        fotoPreviewWrap.hidden = false;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
 
-  </div>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="/reclutamiento/script.js"></script>
-  <script>
-    (function () {
-      var form = document.getElementById('recruitment-form');
-      var fotoInput = document.getElementById('foto-input');
-      var fotoFilename = document.getElementById('foto-filename');
-      var fotoPreviewWrap = document.getElementById('foto-preview-wrap');
-      var fotoPreviewImg = document.getElementById('foto-preview-img');
-      var fotoClearBtn = document.getElementById('foto-clear-btn');
-      var formError = document.getElementById('form-error');
-      var formSuccess = document.getElementById('form-success');
+            if (fotoClearBtn) {
+                fotoClearBtn.addEventListener('click', function () {
+                    fotoInput.value = '';
+                    fotoFilename.textContent = 'Sube una foto de rostro o cuerpo entero';
+                    fotoPreviewImg.src = '';
+                    fotoPreviewWrap.hidden = true;
+                });
+            }
 
-      if (fotoInput) {
-        fotoInput.addEventListener('change', function () {
-          var file = fotoInput.files && fotoInput.files[0];
-          if (!file) return;
-          fotoFilename.textContent = file.name;
-          var reader = new FileReader();
-          reader.onload = function (e) {
-            fotoPreviewImg.src = e.target.result;
-            fotoPreviewWrap.hidden = false;
-          };
-          reader.readAsDataURL(file);
-        });
-      }
+            //   if (form) {
+            //     form.addEventListener('submit', function (e) {
+            //       e.preventDefault();
+            //       formError.hidden = true;
+            //       formSuccess.hidden = true;
 
-      if (fotoClearBtn) {
-        fotoClearBtn.addEventListener('click', function () {
-          fotoInput.value = '';
-          fotoFilename.textContent = 'Sube una foto de rostro o cuerpo entero';
-          fotoPreviewImg.src = '';
-          fotoPreviewWrap.hidden = true;
-        });
-      }
+            //       if (!form.checkValidity()) {
+            //         formError.hidden = false;
+            //         return;
+            //       }
 
-    //   if (form) {
-    //     form.addEventListener('submit', function (e) {
-    //       e.preventDefault();
-    //       formError.hidden = true;
-    //       formSuccess.hidden = true;
-
-    //       if (!form.checkValidity()) {
-    //         formError.hidden = false;
-    //         return;
-    //       }
-
-    //       formSuccess.hidden = false;
-    //       form.reset();
-    //       fotoFilename.textContent = 'Sube una foto de rostro o cuerpo entero';
-    //       fotoPreviewImg.src = '';
-    //       fotoPreviewWrap.hidden = true;
-    //     });
-    //   }
-    })();
-  </script>
+            //       formSuccess.hidden = false;
+            //       form.reset();
+            //       fotoFilename.textContent = 'Sube una foto de rostro o cuerpo entero';
+            //       fotoPreviewImg.src = '';
+            //       fotoPreviewWrap.hidden = true;
+            //     });
+            //   }
+        })();
+    </script>
 
 
 </body>
