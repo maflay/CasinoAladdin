@@ -248,38 +248,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="/reclutamiento/script.js"></script>
-    <script>
-        (function () {
-            var fotoInput = document.getElementById('foto-input');
-            var fotoFilename = document.getElementById('foto-filename');
-            var fotoPreviewWrap = document.getElementById('foto-preview-wrap');
-            var fotoPreviewImg = document.getElementById('foto-preview-img');
-            var fotoClearBtn = document.getElementById('foto-clear-btn');
-
-            if (fotoInput) {
-                fotoInput.addEventListener('change', function () {
-                    var file = fotoInput.files && fotoInput.files[0];
-                    if (!file) return;
-                    fotoFilename.textContent = file.name;
-                    var reader = new FileReader();
-                    reader.onload = function (e) {
-                        fotoPreviewImg.src = e.target.result;
-                        fotoPreviewWrap.hidden = false;
-                    };
-                    reader.readAsDataURL(file);
-                });
-            }
-
-            if (fotoClearBtn) {
-                fotoClearBtn.addEventListener('click', function () {
-                    fotoInput.value = '';
-                    fotoFilename.textContent = 'Sube una foto de rostro o cuerpo entero';
-                    fotoPreviewImg.src = '';
-                    fotoPreviewWrap.hidden = true;
-                });
-            }
-        })();
-    </script>
 </body>
 
 </html>

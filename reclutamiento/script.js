@@ -1,7 +1,3 @@
-window.addEventListener("load", () => {
-  document.getElementById("loading").style.display = "none";
-});
-
 document.getElementById("btn_send_reclu").addEventListener("click", () => {
   loadInfo();
 });
@@ -40,6 +36,38 @@ function compressImage(
 
     reader.readAsDataURL(file);
   });
+}
+
+actionFoto();
+function actionFoto() {
+  var fotoInput = document.getElementById("foto-input");
+  var fotoFilename = document.getElementById("foto-filename");
+  var fotoPreviewWrap = document.getElementById("foto-preview-wrap");
+  var fotoPreviewImg = document.getElementById("foto-preview-img");
+  var fotoClearBtn = document.getElementById("foto-clear-btn");
+
+  if (fotoInput) {
+    fotoInput.addEventListener("change", function () {
+      var file = fotoInput.files && fotoInput.files[0];
+      if (!file) return;
+      fotoFilename.textContent = file.name;
+      var reader = new FileReader();
+      reader.onload = function (e) {
+        fotoPreviewImg.src = e.target.result;
+        fotoPreviewWrap.hidden = false;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  if (fotoClearBtn) {
+    fotoClearBtn.addEventListener("click", function () {
+      fotoInput.value = "";
+      fotoFilename.textContent = "Sube una foto de rostro o cuerpo entero";
+      fotoPreviewImg.src = "";
+      fotoPreviewWrap.hidden = true;
+    });
+  }
 }
 
 function calcularEdad(fechaNacStr, fechaActualStr) {
@@ -119,7 +147,7 @@ async function loadInfo() {
   let url =
     "https://script.google.com/macros/s/AKfycbxQ9XBZrSZO4zBf-TCygZMIpzCo889crF_B1hP1taO7snF5ufrM56LaF3S_hZEgiv3E_Q/exec";
 
-//   let correo_emi = "pruebajfdm@gmail.com";
+  // let correo_emi = "pruebajfdm@gmail.com";
 
   let correo_emi = "seleccion@vivealaddin.com";
 
@@ -168,7 +196,6 @@ async function loadInfo() {
     },
   }).then((result) => {
     if (result.isConfirmed) {
-      document.getElementById("loading").style.display = "flex";
       fetch(url, {
         method: "POST",
         mode: "no-cors",
