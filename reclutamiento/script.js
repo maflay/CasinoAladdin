@@ -196,6 +196,8 @@ async function loadInfo() {
     },
   }).then((result) => {
     if (result.isConfirmed) {
+      document.getElementById("loading").style.display = "flex";
+
       fetch(url, {
         method: "POST",
         mode: "no-cors",
