@@ -434,81 +434,81 @@ const rutasLimpias = {
     css: "/components/promociones/promocion/promocion.css",
     js: "/components/promociones/promocion/promocion.js",
   },
-  RTREWAAPJRT: {
-    html: "/invitaciones/AA.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWCOPJRT: {
-    html: "/invitaciones/CO.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWHJPJRT: {
-    html: "/invitaciones/HJ.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWJVPJRT: {
-    html: "/invitaciones/JV.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWLHPJRT: {
-    html: "/invitaciones/LH.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWRSPJRT: {
-    html: "/invitaciones/RS.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWCGPJRT: {
-    html: "/invitaciones/CG.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWCCPJRT: {
-    html: "/invitaciones/CC.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWOGPJRT: {
-    html: "/invitaciones/OG.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWJRPJRT: {
-    html: "/invitaciones/JR.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWMAPJRT: {
-    html: "/invitaciones/MA.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWYFPJRT: {
-    html: "/invitaciones/YF.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWELPJRT: {
-    html: "/invitaciones/EL.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWGNRPJRT: {
-    html: "/invitaciones/General.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
-  RTREWTESTPJRT: {
-    html: "/invitaciones/test.html",
-    css: "/invitaciones/it_style.css",
-    js: "/invitaciones/it_script.js",
-  },
+  // RTREWAAPJRT: {
+  //   html: "/invitaciones/AA.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWCOPJRT: {
+  //   html: "/invitaciones/CO.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWHJPJRT: {
+  //   html: "/invitaciones/HJ.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWJVPJRT: {
+  //   html: "/invitaciones/JV.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWLHPJRT: {
+  //   html: "/invitaciones/LH.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWRSPJRT: {
+  //   html: "/invitaciones/RS.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWCGPJRT: {
+  //   html: "/invitaciones/CG.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWCCPJRT: {
+  //   html: "/invitaciones/CC.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWOGPJRT: {
+  //   html: "/invitaciones/OG.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWJRPJRT: {
+  //   html: "/invitaciones/JR.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWMAPJRT: {
+  //   html: "/invitaciones/MA.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWYFPJRT: {
+  //   html: "/invitaciones/YF.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWELPJRT: {
+  //   html: "/invitaciones/EL.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWGNRPJRT: {
+  //   html: "/invitaciones/General.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
+  // RTREWTESTPJRT: {
+  //   html: "/invitaciones/test.html",
+  //   css: "/invitaciones/it_style.css",
+  //   js: "/invitaciones/it_script.js",
+  // },
   reclutamiento :{
     html: "/components/reclutamiento/index.html",
     css: "/components/reclutamiento/style.css",
