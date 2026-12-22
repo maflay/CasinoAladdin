@@ -509,9 +509,9 @@ const rutasLimpias = {
   //   css: "/invitaciones/it_style.css",
   //   js: "/invitaciones/it_script.js",
   // },
-  reclutamiento :{
-    html: "/components/reclutamiento/index.html",
-    css: "/components/reclutamiento/style.css",
-    js: "/components/reclutamiento/script.js"
+  entrevistaCC :{
+    html: "/reclutamiento/index.html",
+    css: "/reclutamiento/style.css",
+    js: "/reclutamiento/script.js"
   }
 };
