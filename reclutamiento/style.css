@@ -1118,6 +1118,16 @@ body.page-reclu {
         background-color: black;
     }
 
+    .content_title_prese_CC {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: start;
+        line-height: 46px;
+        padding-bottom: 15px;
+        border-bottom: #E5BD8A 2px solid;
+    }
+
     .cards_detail {
         display: flex;
         flex-direction: column;
@@ -1156,5 +1166,37 @@ body.page-reclu {
         font-size: 22px;
         color: rgba(255, 255, 255, 0.685);
         padding-bottom: 22px;
+    }
+
+    .text_seguro {
+        font-size: 13px !important;
+        padding-left: 20px;
+    }
+}
+
+@media(max-width: 680px) {
+    .contain_brand img {
+        width: 145px;
+        padding-right: 18px;
+        border-right: rgba(255, 255, 255, 0.671) 1px solid;
+    }
+
+    .bloque_content_info p {
+        width: 100%;
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.719);
+        font-family: var(--font-body);
+    }
+
+    .content_title_prese_CC h2 {
+        font-size: 44px;
+        color: #E5BD8A;
+        font-family: var(--font-display);
+    }
+
+    .content_title_prese_CC h3 {
+        color: white;
+        font-size: 43px;
+        font-family: var(--font-display);
     }
 }
