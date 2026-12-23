@@ -2,6 +2,18 @@ document.getElementById("btn_send_reclu").addEventListener("click", () => {
   loadInfo();
 });
 
+const boton = document.querySelectorAll(".btn-ir");
+const destino = document.getElementById("postulacion");
+
+boton.forEach((item) => {
+  item.addEventListener("click", () => {
+    destino.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  });
+});
+
 function compressImage(
   file,
   { maxWidth = 800, maxHeight = 800, quality = 0.7 } = {},
@@ -103,7 +115,6 @@ function calcularEdad(fechaNacStr, fechaActualStr) {
 async function loadInfo() {
   let nombre_reclu = document.getElementById("nombre_reclu");
   let apellido_reclu = document.getElementById("apellido_reclu");
-  let celular_reclu = document.getElementById("celular_reclu");
   let whatsapp_reclu = document.getElementById("whatsapp_reclu");
   let instagram_reclu = document.getElementById("instagram_reclu");
   let ciudad_reclu = document.getElementById("ciudad_reclu");
@@ -117,7 +128,6 @@ async function loadInfo() {
   if (
     !nombre_reclu.value ||
     !apellido_reclu.value ||
-    !celular_reclu.value ||
     !whatsapp_reclu.value ||
     !instagram_reclu.value ||
     !ciudad_reclu.value ||
@@ -147,9 +157,9 @@ async function loadInfo() {
   let url =
     "https://script.google.com/macros/s/AKfycbxQ9XBZrSZO4zBf-TCygZMIpzCo889crF_B1hP1taO7snF5ufrM56LaF3S_hZEgiv3E_Q/exec";
 
-  // let correo_emi = "pruebajfdm@gmail.com";
+  let correo_emi = "pruebajfdm@gmail.com";
 
-  let correo_emi = "seleccion@vivealaddin.com";
+  // let correo_emi = "seleccion@vivealaddin.com";
 
   const edad_reclu = calcularEdad(fec_nac_reclu.value, fecha);
 
@@ -169,7 +179,7 @@ async function loadInfo() {
     Hora: hora,
     Fecha: fecha,
     Nombre_compl_reclu: nombre_comp_reclu,
-    Celular_recl: celular_reclu.value,
+    Celular_recl: whatsapp_reclu.value,
     Whatsapp_reclu: whatsapp_reclu.value,
     Insta_reclu: instagram_reclu.value,
     Ciudad_reclu: ciudad_reclu.value,
@@ -208,7 +218,6 @@ async function loadInfo() {
           document.getElementById("loading").style.display = "none";
           nombre_reclu.value = "";
           apellido_reclu.value = "";
-          celular_reclu.value = "";
           whatsapp_reclu.value = "";
           instagram_reclu.value = "";
           ciudad_reclu.value = "";
