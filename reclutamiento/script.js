@@ -157,9 +157,9 @@ async function loadInfo() {
   let url =
     "https://script.google.com/macros/s/AKfycbxQ9XBZrSZO4zBf-TCygZMIpzCo889crF_B1hP1taO7snF5ufrM56LaF3S_hZEgiv3E_Q/exec";
 
-  let correo_emi = "pruebajfdm@gmail.com";
+  // let correo_emi = "pruebajfdm@gmail.com";
 
-  // let correo_emi = "seleccion@vivealaddin.com";
+  let correo_emi = "seleccion@vivealaddin.com";
 
   const edad_reclu = calcularEdad(fec_nac_reclu.value, fecha);
 
